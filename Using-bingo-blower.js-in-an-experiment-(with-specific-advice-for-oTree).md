@@ -49,8 +49,8 @@ To get your subjects' OS and browser, you can use [`UAParser.js`](https://github
 If you do `blower.addBalls([1, 2, 3])`, subjects can in principle inspect the page and see the number of balls.
 If you want to create ambiguity, this is far from ideal.
 
-For this reason, `addBalls()` accepts a (base64)[https://en.wikipedia.org/wiki/Base64]-encoded list.
-For example, ([1,2,3] encoded into base64 becomes WzEsMiwzXQ==)[https://www.base64encode.org/enc/[1,2,3]], which is less transparent.
+For this reason, `addBalls()` accepts a [base64](https://en.wikipedia.org/wiki/Base64)-encoded list.
+For example, [`[1,2,3]` encoded into base64 becomes `WzEsMiwzXQ==`](https://www.base64encode.org/enc/[1,2,3]), which is less transparent.
 
 # oTree
 
