@@ -1,9 +1,7 @@
-# Using bingo-blower.js in an experiment (with specific advice for oTree)
-
 `bingo-blower.js`, like all JavaScript, runs in your subjects' browser, so you can never be absolutely sure that for them it will look like exactly like on your own screen.
 Therefore, my advice is to record what you can and control for it later on.
 
-## Controlling for the refresh rate
+# Controlling for the refresh rate
 
 As explained in the [limitations](https://github.com/geoffreycastillo/bingo-blower-js#limitations), the balls will appear to move slower or faster depending on the refresh rate of your subject.
 With a large enough number of subjects, this shouldn't be an issue. 
@@ -35,7 +33,7 @@ Still, to record your subjects' refresh rate, use the following JS snippet:
 </script>
 ```
 
-## Controlling for the OS and browser
+# Controlling for the OS and browser
 
 `bingo-blower.js` _should_ work on all modern browsers.
 Sadly, some people use old systems, and in particular, old browsers (i.e. IE11).
@@ -50,7 +48,7 @@ To get subjects' OS and browser, you can use [`UAParser.js`](https://github.com/
 </script>
 ```
 
-## oTree
+# oTree
 
 In oTree, this is what I usually do to record everything:
 ```
