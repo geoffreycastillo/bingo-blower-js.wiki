@@ -3,9 +3,7 @@ Therefore, my advice is to record what you can and control for it later on.
 
 # Controlling for the refresh rate
 
-As explained in the [limitations](https://github.com/geoffreycastillo/bingo-blower-js#limitations), the balls will appear to move slower or faster depending on the refresh rate of your subject.
-With a large enough number of subjects, this shouldn't be an issue. 
-Still, to record your subjects' refresh rate, use the following JS snippet:
+To get your subjects' refresh rate, use the following JavaScript snippet:
 ```
 <script>
     let previousTimestamp, divFPS;
@@ -35,9 +33,7 @@ Still, to record your subjects' refresh rate, use the following JS snippet:
 
 # Controlling for the OS and browser
 
-`bingo-blower.js` _should_ work on all modern browsers.
-Sadly, some people use old systems, and in particular, old browsers (i.e. IE11).
-To get subjects' OS and browser, you can use [`UAParser.js`](https://github.com/faisalman/ua-parser-js), for example like this:
+To get your subjects' OS and browser, you can use [`UAParser.js`](https://github.com/faisalman/ua-parser-js), for example like this:
 ```
 <script src="https://cdn.jsdelivr.net/npm/ua-parser-js@1.0.2/src/ua-parser.min.js"></script>
 <script>
@@ -48,9 +44,17 @@ To get subjects' OS and browser, you can use [`UAParser.js`](https://github.com/
 </script>
 ```
 
+# Encoding the ball number
+ 
+If you do `blower.addBalls([1, 2, 3])`, subjects can in principle inspect the page and see the number of balls.
+If you want to create ambiguity, this is far from ideal.
+
+For this reason, `addBalls()` accepts a (base64)[https://en.wikipedia.org/wiki/Base64]-encoded list.
+For example, ([1,2,3] encoded into base64 becomes WzEsMiwzXQ==)[https://www.base64encode.org/enc/[1,2,3]], which is less transparent.
+
 # oTree
 
-In oTree, this is what I usually do to record everything:
+In oTree, this is what I usually do to record OS, browser and FPS:
 ```
 # models.py 
 browser_name = models.StringField()
@@ -108,3 +112,28 @@ form_fields = ['browser_name', 'browser_version', 'device', 'os_name', 'os_versi
 <input type="hidden" name="os_version" id="os_version"/>
 <input type="hidden" name="fps" id="fps"/>
 ```
+Add it early in the experiment (introduction, consent form...).
+
+To encode a python list in base64, you can use the function
+```
+import json
+from base64 import b64encode
+
+def encode_balls(ball_list):
+    return b64encode(json.dumps(ball_list).encode('ascii')).decode('utf-8')
+```
+Then you can do
+```
+# pages.py
+def vars_for_template(self):
+    return {
+        'number_balls': encode_balls([1, 2, 3])
+    }
+
+# template js
+<script>
+    let blower = new BingoBlower();
+    blower.addBalls({{ number_balls|json }});
+</script>
+```
+
