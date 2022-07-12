@@ -1,5 +1,5 @@
-`bingo-blower.js`, like all JavaScript, runs in your subjects' browser, so you can never be absolutely sure that for them it will look like exactly like on your own screen.
-Therefore, my advice is to record what you can and control for it later on.
+`bingo-blower.js`, like all JavaScript, runs in your subjects' browser, so you cannot know if all your subjects see the bingo-blower the way you do.
+The best is to record what you can and control later on.
 
 # Controlling for the refresh rate
 
