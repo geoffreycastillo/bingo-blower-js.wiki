@@ -1,4 +1,5 @@
-`bingo-blower.js`, like all JavaScript, runs in your subjects' browser, so you cannot know if all your subjects see the bingo-blower the way you do.
+`bingo-blower.js`, like all JavaScript, runs in your subjects' browser.
+Therefore, you cannot know if your subjects see the bingo-blower the way you do.
 The best is to record what you can and control later on.
 
 # Controlling for the refresh rate
