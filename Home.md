@@ -119,6 +119,7 @@ let blower = new BingoBlower({frostedEdges: true});
 The edges are blurred and washed out to white, while the centre of the bingo-blower stays sharp.
 Most balls spend most of their time near the walls and at the bottom of the bingo-blower, so the frosting hides many of them.
 With the default setting, no picture ever shows every ball sharp: at most 6 out of 10 balls, 10 out of 30, or 14 out of 60.
+The frosting and the balls scale with the bingo-blower's `width`, so a smaller or bigger bingo-blower hides the balls in the same way.
 
 You can fine-tune the frosting with `edgeBlur`, `edgeBand` and `edgeFrost` (see the [README](https://github.com/geoffreycastillo/bingo-blower-js#api)).
 
