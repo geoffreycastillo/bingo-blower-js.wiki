@@ -79,7 +79,9 @@ For a little more security, keep `blower` out of the global scope by wrapping yo
     (() => {
         const blower = new BingoBlower();
         blower.addBalls('WzEsMiwzXQ==');
-        document.getElementById('draw').addEventListener('click', async () => {
+        const button = document.getElementById('draw');
+        button.addEventListener('click', async () => {
+            button.disabled = true;
             const draw = await blower.drawBall();
             document.getElementById('result').textContent = draw.label;
         });
