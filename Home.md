@@ -122,6 +122,9 @@ The edges are blurred and washed out to white, while the centre of the bingo-blo
 Most balls spend most of their time near the walls and at the bottom of the bingo-blower, so the frosting hides many of them.
 With the default setting, no picture ever shows every ball sharp: at most 6 out of 10 balls, 10 out of 30, or 14 out of 60.
 The frosting and the balls scale with the bingo-blower's `width`, so a smaller or bigger bingo-blower hides the balls in the same way.
+These figures are for balls without numbers, at the default `ballSize`.
+Numbered balls are bigger (`numberedBallSize`), so the frosting hides them differently.
+The frosting blurs their numbers too.
 
 You can fine-tune the frosting with `edgeBlur`, `edgeBand` and `edgeFrost` (see the [README](https://github.com/geoffreycastillo/bingo-blower-js#api)).
 
@@ -164,7 +167,7 @@ If the ball drawn determines the payment:
 - Accept only the first result: once a result is stored, ignore any other.
 - Tell the server each time a draw starts. A subject who started more than one draw may have reloaded the page to draw again: flag them.
 - On reload, show the result stored on the server. Never read it back from the browser's storage.
-- Check that the result is one of the colours in the blower.
+- Check that the result is one of the colours in the blower and, with numbered balls, one of the numbers of that colour.
 - Compute the payment from the result stored on the server.
 
 # Advice for oTree
@@ -246,6 +249,7 @@ from base64 import b64encode
 def encode_balls(ball_list):
     return b64encode(json.dumps(ball_list).encode('ascii')).decode('utf-8')
 ```
+It works the same for numbered balls, e.g. `encode_balls([list(range(1, 11)), list(range(1, 11))])` for red balls numbered 1 to 10 and blue balls numbered 1 to 10.
 Then pass the encoded list to the template with `js_vars`:
 ```
 # __init__.py
@@ -341,3 +345,26 @@ The page has no Next button: it moves on by itself 3 seconds after the server ha
 If a subject reloads the page during the draw, they can draw again, but `draw_attempts` will be more than 1, so you can flag them.
 If they reload after the colour is stored, the page shows the stored colour and moves on.
 Compute the payment from `player.colour_drawn`, for example in `before_next_page`.
+
+### With numbered balls
+
+With numbered balls, the server also needs the number, and should check that this colour has a ball with this number.
+Starting from the example above:
+
+- In `C`, list the numbers of each colour, e.g. `COLOURS = ['red', 'blue']` and `BALLS = [list(range(1, 11)), list(range(1, 11))]`, and pass `encode_balls(C.BALLS)` to the template.
+- In `Player`, add `number_drawn = models.IntegerField(initial=0)`.
+- In the template, send the number too: `liveSend({label: draw.label, number: draw.number})`.
+- In `live_method`, replace the last check with:
+```
+        if not isinstance(data, dict) or player.draw_attempts == 0:
+            return
+        colour = data.get('label')
+        number = data.get('number')
+        if colour in C.COLOURS and number in C.BALLS[C.COLOURS.index(colour)]:
+            player.colour_drawn = colour
+            player.number_drawn = number
+            return {player.id_in_group: f'{colour} {number}'}
+```
+- In `js_vars`, pass `colour_drawn=f'{player.colour_drawn} {player.number_drawn}' if player.colour_drawn != '' else ''`, so that a reload shows the number too.
+
+Compute the payment from `player.colour_drawn` and `player.number_drawn`.
