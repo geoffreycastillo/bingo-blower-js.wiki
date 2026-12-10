@@ -102,10 +102,10 @@ This raises the effort needed to find the number of balls.
 When balls are first added to the bingo-blower, they progressively gain speed as they are picked up by the wind at the bottom of the bingo-blower.
 Thus, during the first few seconds, balls move slower and subjects could more easily count them.
 
-If you're worried about that, use the `revealSeconds` option:
+If you're worried about that, use the `blurSeconds` option:
 
 ```
-let blower = new BingoBlower({revealSeconds: 3});
+let blower = new BingoBlower({blurSeconds: 3});
 ```
 
 The bingo-blower will appear blurry for the first 3 seconds.
@@ -127,6 +127,20 @@ Numbered balls are bigger (`numberedBallSize`), so the frosting hides them diffe
 The frosting blurs their numbers too.
 
 You can fine-tune the frosting with `edgeBlur`, `edgeBand` and `edgeFrost` (see the [README](https://github.com/geoffreycastillo/bingo-blower-js#api)).
+
+### Hiding the colours
+
+You can hide the colours of the balls entirely, so that subjects see only black balls:
+
+```
+let blower = new BingoBlower({hiddenColours: true});
+```
+
+By default, the draw reveals only the ball drawn.
+With `revealOnDraw: 'all'`, it reveals every ball before the target appears.
+Screenshots show only black balls until the reveal.
+The ball list is still in the page, so encode it and keep the blower out of the global scope, as above.
+With the default, subjects see the colour of a ball only once it is drawn, so they cannot reload the page when a ball of the wrong colour is near the target.
 
 
 ## Detecting subjects who counted the balls
